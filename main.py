@@ -23,6 +23,10 @@ CALL = (
 def main() -> None:
     import os
 
+    # The house gate requires /output/entry.txt to be UTF-8 text of
+    # 1 to 400 characters, not only white space.
+    assert 1 <= len(CALL) <= 400, "call must be 1-400 characters"
+    assert CALL.strip(), "call must not be only white space"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(CALL)
